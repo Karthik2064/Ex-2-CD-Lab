@@ -35,52 +35,39 @@
 # Program :
 ```
 
+
+%{
 #include <stdio.h>
 #include <ctype.h>
-#include <string.h>
+%}
 
-int main()
-{
-    char s[100];
-    int i = 0;
+%%
 
-    printf("Enter the input: ");
-    fgets(s, sizeof(s), stdin);
+"if"        { printf("Keyword: %s\n", yytext); }
+"else"      { printf("Keyword: %s\n", yytext); }
+"while"     { printf("Keyword: %s\n", yytext); }
+"for"       { printf("Keyword: %s\n", yytext); }
 
-    while (s[i] != '\0')
-    {
-        if (isspace(s[i]))
-        {
-            i++;
-        }
-        else if (isalpha(s[i]) || s[i] == '_')
-        {
-            printf("Identifier: ");
-            while (isalnum(s[i]) || s[i] == '_')
-                printf("%c", s[i++]);
-            printf("\n");
-        }
-        else if (isdigit(s[i]))
-        {
-            printf("Number: ");
-            while (isdigit(s[i]))
-                printf("%c", s[i++]);
-            printf("\n");
-        }
-        else if (strchr("+-*/=", s[i]))
-        {
-            printf("Operator: %c\n", s[i]);
-            i++;
-        }
-        else
-        {
-            printf("Special Symbol: %c\n", s[i]);
-            i++;
-        }
-    }
+[0-9]+      { printf("Number: %s\n", yytext); }
+[a-zA-Z_][a-zA-Z0-9_]*   { printf("Identifier: %s\n", yytext); }
 
+"=="|"="    { printf("Operator: %s\n", yytext); }
+"+"|"-"|"*"|"/" { printf("Operator: %s\n", yytext); }
+
+[ \t\n]     ;   // Ignore whitespace
+.           { printf("Unknown: %s\n", yytext); }
+
+%%
+
+int main(int argc, char **argv) {
+    yylex();
     return 0;
 }
+
+int yywrap() {
+    return 1;
+}
+
 
 
 
@@ -88,8 +75,7 @@ int main()
 # INPUT
  # a = 10 + 20
 # OUTPUT
-<img width="1873" height="840" alt="image" src="https://github.com/user-attachments/assets/e7deeef0-620e-42a2-9bcb-da937adafc1e" />
-
+<img width="1764" height="892" alt="image" src="https://github.com/user-attachments/assets/226a64be-12bd-420a-98e0-6d9ef21cf707" />
 
 
 # RESULT
